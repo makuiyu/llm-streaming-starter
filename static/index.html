@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>llm-streaming-starter — demo</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="hero">
+      <h1>FastAPI &middot; LLM Streaming Starter</h1>
+      <p>
+        Token-by-token SSE streaming across DeepSeek, Claude, OpenAI &amp; Gemini.
+        <span id="model-badge" class="badge">model: …</span>
+      </p>
+    </header>
+
+    <main class="card">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="summarize" role="tab" aria-selected="true">
+          Summarize
+        </button>
+        <button class="tab" data-tab="marketing" role="tab" aria-selected="false">
+          Marketing
+        </button>
+        <button class="tab" data-tab="translate" role="tab" aria-selected="false">
+          Translate
+        </button>
+      </nav>
+
+      <!-- Summarize ----------------------------------------------------- -->
+      <section class="panel active" data-panel="summarize">
+        <label for="sum-text">Text</label>
+        <textarea
+          id="sum-text"
+          rows="6"
+          placeholder="Paste an article, transcript, or anything you want summarized…"
+        ></textarea>
+
+        <label for="sum-style">Style</label>
+        <select id="sum-style">
+          <option value="concise">Concise paragraph</option>
+          <option value="bullet">Bullet points</option>
+          <option value="executive">Executive summary</option>
+        </select>
+
+        <button class="primary" data-action="summarize">Stream summary</button>
+      </section>
+
+      <!-- Marketing ----------------------------------------------------- -->
+      <section class="panel" data-panel="marketing">
+        <label for="mk-product">Product</label>
+        <input id="mk-product" type="text" placeholder="e.g. AI-powered race calendar" />
+
+        <label for="mk-audience">Audience</label>
+        <input id="mk-audience" type="text" placeholder="e.g. amateur marathon runners" />
+
+        <label for="mk-tone">Tone</label>
+        <select id="mk-tone">
+          <option value="professional">Professional</option>
+          <option value="playful">Playful</option>
+          <option value="urgent">Urgent</option>
+          <option value="friendly">Friendly</option>
+        </select>
+
+        <button class="primary" data-action="marketing">Stream copy</button>
+      </section>
+
+      <!-- Translate ----------------------------------------------------- -->
+      <section class="panel" data-panel="translate">
+        <label for="tr-text">Text</label>
+        <textarea
+          id="tr-text"
+          rows="5"
+          placeholder="Enter text to translate…"
+        ></textarea>
+
+        <label for="tr-lang">Target language</label>
+        <input
+          id="tr-lang"
+          type="text"
+          placeholder="e.g. Spanish, 中文, Japanese"
+          value="Spanish"
+        />
+
+        <button class="primary" data-action="translate">Stream translation</button>
+      </section>
+
+      <!-- Output -------------------------------------------------------- -->
+      <section class="output">
+        <div class="output-head">
+          <span id="status" class="status">idle</span>
+          <button id="copy-btn" class="ghost" disabled>Copy</button>
+        </div>
+        <pre id="output" aria-live="polite"></pre>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <a href="/docs" target="_blank" rel="noreferrer">OpenAPI docs</a>
+      &middot;
+      <a
+        href="https://github.com/your-handle/llm-streaming-starter"
+        target="_blank"
+        rel="noreferrer"
+        >GitHub</a
+      >
+      &middot; MIT
+    </footer>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
